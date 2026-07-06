@@ -3,7 +3,7 @@ import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
 
 const filters = [
-  ["all", "All"],
+  ["all", "All six"],
   ["Original", "Original · Nicotine-Free"],
   ["Plus", "Plus · 3mg Nicotine"],
 ];
@@ -24,12 +24,12 @@ export default function Products({ addToCart }) {
             <h1>Pick your performance.</h1>
           </div>
           <p>
-            Original for nicotine-free output. Plus for adult nicotine users
-            who want to turn the dial.
+            Three flavors, two intensities. Original for clean, nicotine-free
+            output — Plus for adult nicotine users who want to turn the dial.
           </p>
         </div>
       </section>
-      <section className="section">
+      <section className="section section--catalog">
         <div className="container">
           <div aria-label="Filter products by line" className="filter-row" role="group">
             {filters.map(([value, label]) => (

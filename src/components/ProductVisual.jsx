@@ -2,6 +2,7 @@ export default function ProductVisual({
   line = "Original",
   flavor = "Citrus",
   size = "medium",
+  eager = false,
   className = "",
 }) {
   return (
@@ -10,7 +11,8 @@ export default function ProductVisual({
     >
       <img
         alt={`REP ${line} ${flavor} performance pouch can with pouch`}
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         src={`/images/${line.toLowerCase()}-${flavor.toLowerCase()}.webp`}
       />
     </div>
