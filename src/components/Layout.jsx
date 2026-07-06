@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { CartIcon, MenuIcon, CloseIcon } from "./Icons";
+import { ArrowIcon, CartIcon, MenuIcon, CloseIcon } from "./Icons";
 import CartDrawer from "./CartDrawer";
 
 const REVEAL_SELECTOR = [
@@ -9,7 +9,9 @@ const REVEAL_SELECTOR = [
   ".benefit-card",
   ".product-card",
   ".why-item",
-  ".media-card",
+  ".why-visual",
+  ".ritual-visual",
+  ".ritual-step",
   ".timeline__step",
   ".formula-card",
   ".testimonial-card",
@@ -80,6 +82,7 @@ export default function Layout({ children, cartApi }) {
             <NavLink to="/products">Products</NavLink>
             <a href={sectionLink("formula")}>Formula</a>
             <a href={sectionLink("how-it-works")}>How It Works</a>
+            <a href={sectionLink("faq")}>FAQ</a>
           </nav>
 
           <div className="navbar__actions">
@@ -108,23 +111,7 @@ export default function Layout({ children, cartApi }) {
 
       <main>{children}</main>
 
-      <footer className="footer">
-        <div className="container footer__main">
-          <Link className="logo" to="/">
-            REP<span>.</span>
-          </Link>
-          <nav className="footer__links">
-            <Link to="/products">Products</Link>
-            <a href={sectionLink("formula")}>Formula</a>
-            <a href="mailto:training@rep.example">Contact</a>
-          </nav>
-          <strong>PERFORMANCE YOU CAN FEEL.</strong>
-        </div>
-        <div className="container footer__bottom">
-          <span>© 2026 REP. All rights reserved.</span>
-          <span>Made for training. Not for compromise.</span>
-        </div>
-      </footer>
+      <Footer sectionLink={sectionLink} />
 
       <CartDrawer
         cart={cartApi.cart}
@@ -134,5 +121,92 @@ export default function Layout({ children, cartApi }) {
         updateQuantity={cartApi.updateQuantity}
       />
     </div>
+  );
+}
+
+function Footer({ sectionLink }) {
+  const [subscribed, setSubscribed] = useState(false);
+
+  return (
+    <footer className="footer">
+      <div className="container footer__signup">
+        <div>
+          <p className="eyebrow">The training brief</p>
+          <h2>Get drop alerts and training notes.</h2>
+        </div>
+        {subscribed ? (
+          <p className="footer__signup-done">You&rsquo;re on the list. Go lift something.</p>
+        ) : (
+          <form
+            className="footer__form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setSubscribed(true);
+            }}
+          >
+            <label className="visually-hidden" htmlFor="footer-email">
+              Email address
+            </label>
+            <input
+              id="footer-email"
+              name="email"
+              placeholder="you@example.com"
+              required
+              type="email"
+            />
+            <button aria-label="Subscribe" className="button button--primary" type="submit">
+              <ArrowIcon size={20} />
+            </button>
+          </form>
+        )}
+      </div>
+
+      <div className="container footer__main">
+        <div className="footer__brand">
+          <Link className="logo" to="/">
+            REP<span>.</span>
+          </Link>
+          <p>
+            Workout-specific performance pouches. No mixing, no bloat, no
+            shaker — clean energy that trains with you.
+          </p>
+        </div>
+        <nav aria-label="Shop" className="footer__col">
+          <strong>Shop</strong>
+          <Link to="/products">All products</Link>
+          <Link to="/products/original-citrus">REP Original</Link>
+          <Link to="/products/plus-citrus">REP Plus</Link>
+        </nav>
+        <nav aria-label="Learn" className="footer__col">
+          <strong>Learn</strong>
+          <a href={sectionLink("formula")}>Formula</a>
+          <a href={sectionLink("how-it-works")}>How it works</a>
+          <a href={sectionLink("how-to-use")}>How to use</a>
+          <a href={sectionLink("faq")}>FAQ</a>
+        </nav>
+        <nav aria-label="Support" className="footer__col">
+          <strong>Support</strong>
+          <a href="mailto:support@rep.example">Contact the team</a>
+          <a href={sectionLink("faq")}>Shipping &amp; delivery</a>
+          <a href={sectionLink("faq")}>Nicotine &amp; safety</a>
+        </nav>
+      </div>
+
+      <div className="container footer__compliance">
+        <p>
+          <strong>WARNING:</strong> REP Plus contains nicotine. Nicotine is an
+          addictive chemical. REP Plus is intended for adults 21 years of age
+          or older. Keep out of reach of children and pets. This product is not
+          a smoking cessation device. These statements have not been evaluated
+          by the Food and Drug Administration.
+        </p>
+      </div>
+
+      <div className="container footer__bottom">
+        <span>© 2026 REP. All rights reserved.</span>
+        <strong>EVERY REP COUNTS.</strong>
+        <span>Made for training. Not for compromise.</span>
+      </div>
+    </footer>
   );
 }

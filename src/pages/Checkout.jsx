@@ -29,10 +29,16 @@ export default function Checkout({ cartApi }) {
     return (
       <CheckoutShell cartApi={cartApi}>
         <div className="stripe-notice">
-          <strong>Stripe setup required</strong>
+          <p className="eyebrow">Almost there</p>
+          <h1>Ordering opens soon.</h1>
           <p>
-            Add <code>VITE_STRIPE_PUBLISHABLE_KEY</code> and
-            <code> STRIPE_SECRET_KEY</code> in Vercel before accepting orders.
+            We&rsquo;re putting the final plates on the bar. Online ordering
+            isn&rsquo;t live yet — check back shortly, or{" "}
+            <a href="mailto:support@rep.example">get notified at launch</a>.
+          </p>
+          <p className="stripe-notice__dev">
+            Site owner? Add <code>VITE_STRIPE_PUBLISHABLE_KEY</code> and{" "}
+            <code>STRIPE_SECRET_KEY</code> in Vercel to enable checkout.
           </p>
         </div>
       </CheckoutShell>

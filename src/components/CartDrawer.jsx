@@ -10,6 +10,9 @@ export default function CartDrawer({
   updateQuantity,
 }) {
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const freeShippingAt = 50;
+  const remaining = Math.max(0, freeShippingAt - subtotal);
+  const progress = Math.min(100, (subtotal / freeShippingAt) * 100);
 
   return (
     <>
@@ -75,6 +78,21 @@ export default function CartDrawer({
 
         {cart.length > 0 && (
           <div className="cart-drawer__footer">
+            <div className="shipping-meter">
+              <p>
+                {remaining > 0 ? (
+                  <>Add <strong>${remaining.toFixed(2)}</strong> more for free shipping.</>
+                ) : (
+                  <>You&rsquo;ve unlocked <strong>free shipping</strong>.</>
+                )}
+              </p>
+              <div
+                aria-hidden="true"
+                className={`shipping-meter__bar ${remaining === 0 ? "is-full" : ""}`}
+              >
+                <span style={{ width: `${progress}%` }} />
+              </div>
+            </div>
             <div className="cart-subtotal">
               <span>Subtotal</span>
               <strong>${subtotal.toFixed(2)}</strong>
